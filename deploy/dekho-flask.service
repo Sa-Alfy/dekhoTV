@@ -1,0 +1,28 @@
+[Unit]
+Description=Dekho Flask Orchestration Backend
+After=network.target mediamtx.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/dekho
+# Gunicorn: 2 workers, gthread model. Flask is no longer proxying video bytes,
+# so a small worker count is sufficient and avoids memory waste.
+ExecStart=/opt/dekho/.venv/bin/gunicorn -w 2 -k gthread --threads 4 \
+    --bind 127.0.0.1:5000 \
+    --timeout 30 \
+    --access-logfile /var/log/dekho/access.log \
+    --error-logfile /var/log/dekho/error.log \
+    proxy.app:app
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dekho-flask
+# Env overrides (adjust if MediaMTX binds to a different address)
+Environment=MEDIAMTX_API_URL=http://127.0.0.1:9997
+Environment=MEDIAMTX_HLS_URL=http://127.0.0.1:8888
+
+[Install]
+WantedBy=multi-user.target

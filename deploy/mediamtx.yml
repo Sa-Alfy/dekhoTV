@@ -1,0 +1,20 @@
+# MediaMTX Configuration for Dekho Restreaming Architecture
+
+# Enable API for path orchestration and stats
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# HLS protocol (viewers connect to this)
+hls: yes
+hlsAddress: :8888
+
+# Disable protocols we don't need to save resources and secure the server
+rtsp: no
+rtmp: no
+srt: no
+webrtc: no
+
+# Path configurations (added dynamically via Control API)
+paths:
+  all:
+

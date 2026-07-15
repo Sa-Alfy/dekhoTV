@@ -1,0 +1,20 @@
+[Unit]
+Description=MediaMTX IPTV Restreaming Server
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/dekho
+ExecStart=/opt/dekho/mediamtx /opt/dekho/mediamtx.yml
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mediamtx
+# Allow opening low ports
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

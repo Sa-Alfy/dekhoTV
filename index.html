@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dekho - Premium M3U IPTV Player with HLS support">
+    <title>Dekho — IPTV Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script type="module" src="src/app.js"></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <header id="top-bar">
+        <div class="brand">
+            <div class="brand-icon">▶</div>
+            <span class="brand-name">Dekho</span>
+        </div>
+        <div class="header-controls">
+            <div class="url-input-wrap">
+                <span class="url-icon">🔗</span>
+                <input type="text" id="m3u-url-input" placeholder="Paste M3U URL..." value="https://iptv-org.github.io/iptv/index.m3u">
+                <button id="load-url-btn" class="btn btn-primary">Load</button>
+            </div>
+            <label class="btn btn-ghost file-label" for="m3u-upload">
+                📁 File
+                <input type="file" id="m3u-upload" accept=".m3u,.m3u8,.txt" hidden aria-label="Upload M3U Playlist">
+            </label>
+            <button id="toggle-sidebar" class="btn btn-ghost" title="Toggle Sidebar">⬛ Theater</button>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="layout" id="main-layout">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="channel-search" placeholder="Search channels..." autocomplete="off">
+                    <span class="search-hotkey" id="search-hotkey">/</span>
+                    <button id="clear-search-btn" class="clear-search-btn" title="Clear search" style="display: none;">&times;</button>
+                </div>
+                
+                <!-- Quick Filter Badges -->
+                <div class="quick-filters">
+                    <button class="filter-badge active" data-filter="all">All</button>
+                    <button class="filter-badge" data-filter="favorites">★ Favs</button>
+                    <button class="filter-badge" data-filter="recents">⏳ Recent</button>
+                    <button class="filter-badge" data-filter="online">🟢 Active</button>
+                </div>
+
+                <!-- Dropdown Filters -->
+                <div class="filter-dropdowns">
+                    <div class="select-wrap">
+                        <select id="group-select" aria-label="Filter by Group">
+                            <option value="All">All Groups</option>
+                        </select>
+                    </div>
+                    <div class="select-wrap">
+                        <select id="country-select" aria-label="Filter by Country">
+                            <option value="All">All Countries</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="channel-count" class="channel-count">0 channels</div>
+            </div>
+            <div id="channel-list" role="listbox" aria-label="Channel List"></div>
+        </aside>
+
+        <!-- Player Zone -->
+        <main class="player-zone">
+            <div class="player-container" id="player-container">
+                <video id="video-player" controls autoplay playsinline></video>
+
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="loading-overlay">
+                    <div class="loading-ring"></div>
+                    <p class="loading-label">Connecting to stream…</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="error-state" class="error-state">
+                    <div class="error-icon">⚠️</div>
+                    <p class="error-msg">Stream unavailable</p>
+                    <div class="error-actions">
+                        <button id="error-retry-btn" class="btn btn-primary">↺ Retry</button>
+                        <button id="error-next-btn" class="btn btn-ghost">⏭ Next Channel</button>
+                    </div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state visible">
+                    <div class="empty-icon">📺</div>
+                    <h2>No channel selected</h2>
+                    <p>Load an M3U playlist and pick a channel</p>
+                </div>
+
+                <!-- Now Playing Bar -->
+                <div id="now-playing-bar" class="now-playing-bar hidden">
+                    <span id="now-playing-name" class="now-playing-name"></span>
+                    <button id="retry-btn" class="retry-btn" title="Retry stream">↺ Retry</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

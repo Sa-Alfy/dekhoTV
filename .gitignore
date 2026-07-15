@@ -1,0 +1,49 @@
+# Python Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python Cache and Compilation
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Editor/IDE Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Project Scratch, Temp, and Logs
+*.log
+scratch/
+scratch_inspect.py
+
+# Local Environment Variables and Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# MediaMTX binaries (just in case they end up here)
+mediamtx
+mediamtx.exe
+mediamtx_bin/
+mediamtx.zip
+
+# Certificates and Keys
+*.crt
+*.key
+auto.crt
+auto.key
